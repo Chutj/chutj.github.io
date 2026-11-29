@@ -86,6 +86,23 @@ class FigureNoteFormatsTest(unittest.TestCase):
             self.assertEqual(records, [])
             self.assertTrue(any(x['code']=='metadata_conflict' for x in issues))
 
+    def test_three_column_index_with_direct_supplementary_selection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, path = self.tableless_fixture(directory)
+            text = path.read_text(encoding='utf-8').replace('Fig.1 a', 'Supplementary Fig. S7 a')
+            text = text.replace('Figure 1；panel：a。', 'Supplementary Fig. S7 a。')
+            text = ('| Figure | Description | Image |\n'
+                    '| Supplementary Fig. S7 a | Example | [Open](N_2026_Example_Fig1_a.png) |\n'
+                    + text)
+            path.write_text(text, encoding='utf-8')
+            records, issues, _ = importer.scan(source, {'Maps': 'Maps'})
+            self.assertEqual(len(records), 1, issues)
+            self.assertEqual(records[0]['variants'][0]['figure'], 'Supplementary Fig. S7 a')
+            path.write_text(text.replace('Supplementary Fig. S7 a。', 'Fig. 7 a。'), encoding='utf-8')
+            records, issues, _ = importer.scan(source, {'Maps': 'Maps'})
+            self.assertEqual(records, [])
+            self.assertTrue(any(x['code'] == 'metadata_row_missing_or_ambiguous' for x in issues))
+
     def test_bracketed_panel_alt_text_imports_once_and_preserves_source(self):
         with tempfile.TemporaryDirectory() as directory:
             source,folder,_=self.fixture(directory)

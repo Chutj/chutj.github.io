@@ -19,6 +19,7 @@ LOCAL = ROOT / '.gallery-local'
 DEFAULT_SOURCE = Path.home() / 'WorkBuddy/LiteraturePush/绘图参考'
 IMAGE_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.tif', '.tiff', '.bmp', '.svg', '.avif', '.heic'}
 DOI = re.compile(r'10\.\d{4,9}/[-._;/:A-Za-z0-9]+')
+FIGURE_SELECTION = re.compile(r'(?:(Supplementary)\s+)?(?:Fig(?:ure)?\.?)\s*([sS]?\d+)\b(?:\s+(.+))?', re.I)
 # FIG notes sometimes include bracketed panel descriptions in image alt text.
 # Permit those labels without changing how relative destinations are validated.
 MARKDOWN_IMAGE = re.compile(r'!\[(?:[^\[\]\n]|\[[^\[\]\n]*\])*\]\(([^)]+)\)')
@@ -87,6 +88,25 @@ def fields_of(block):
 
 def canonical_figure(value):
     return re.sub(r'[^a-z0-9]+', '', value.lower())
+
+
+def same_figure_selection(heading, selection):
+    label = FIGURE_SELECTION.fullmatch(heading)
+    explicit_panel = re.search(r'(?:panel(?:/选区)?|选区)\s*[：:]\s*([^。；;\n]+)', selection, re.I)
+    selected = (FIGURE_SELECTION.search(selection) if explicit_panel
+                else FIGURE_SELECTION.fullmatch(selection.strip().rstrip('。').strip()))
+    if not label or not selected:
+        return False
+
+    def number(match):
+        value = match[2].lower()
+        return 's' + value.lstrip('s') if match[1] else value
+
+    def panel(value):
+        return re.sub(r'\s+', '', value or '').replace('–', '-').replace('—', '-').casefold()
+
+    chosen = explicit_panel[1] if explicit_panel else selected[3]
+    return number(label) == number(selected) and panel(label[3]) == panel(chosen)
 
 
 def english_figure(value):
@@ -219,13 +239,8 @@ def scan(source, labels):
                                 # the DOI, journal and figure are independently bound.
                                 paper_dois = {d.lower().rstrip('.,;') for d in DOI.findall(fields.get('论文', fields.get('来源', '')))}
                                 selection = fields.get('图号与选区', '')
-                                number = re.search(r'\b(?:Fig\.?|Figure)\s*(\d+)\b', selection, re.I)
                                 heading = block.splitlines()[0].split('·', 1)[0].strip()
-                                label = re.fullmatch(r'(?:Fig\.?|Figure)\s*(\d+)(?:\s+(.+))?', heading, re.I)
-                                panel = re.search(r'(?:panel(?:/选区)?|选区)\s*[：:]\s*([^。；;\n]+)', selection, re.I)
-                                normalize_panel = lambda value: re.sub(r'\s+', '', value).replace('–','-').replace('—','-').casefold()
-                                if (len(paper_dois) != 1 or not number or not label or number[1] != label[1]
-                                        or not panel or normalize_panel(panel[1]) != normalize_panel(label[2] or '')):
+                                if len(paper_dois) != 1 or not same_figure_selection(heading, selection):
                                     issue(issues, 'metadata_row_missing_or_ambiguous', md.relative_to(source), image.name)
                                     continue
                                 doi = next(iter(paper_dois))
