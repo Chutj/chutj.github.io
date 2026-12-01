@@ -737,22 +737,38 @@
     },
     {
       "countries": {
-        "CN": 100,
-        "US": 100
+        "CN": 95,
+        "DE": 4,
+        "GB": 1,
+        "HK": 4,
+        "JP": 12,
+        "MK": 1,
+        "NL": 1,
+        "SG": 8,
+        "TW": 4,
+        "US": 32
       },
       "date": "2026-11-28",
-      "page_views": 200,
+      "page_views": 162,
       "pages": {
         "gallery": 149,
-        "gee_access": 20,
-        "home": 0
+        "gee_access": 4,
+        "home": 8
       },
-      "retrieved_at": "2026-11-30T16:59:59.851848+08:00",
-      "sample_interval": 100
+      "retrieved_at": "2026-12-01T15:04:39.208287+08:00",
+      "sample_interval": 1
     },
     {
       "countries": {
-        "CN": 1000
+        "CN": 70,
+        "HK": 49,
+        "IT": 244,
+        "JP": 13,
+        "KR": 15,
+        "MO": 6,
+        "SG": 12,
+        "TW": 2,
+        "US": 66
       },
       "date": "2026-11-29",
       "page_views": 477,
@@ -761,8 +777,33 @@
         "gee_access": 0,
         "home": 4
       },
-      "retrieved_at": "2026-11-30T16:59:59.851848+08:00",
+      "retrieved_at": "2026-12-01T15:04:39.208287+08:00",
       "sample_interval": 1.0127388535031847
+    },
+    {
+      "countries": {
+        "CN": 79,
+        "DE": 296,
+        "GB": 10,
+        "HK": 5,
+        "HU": 4,
+        "JP": 38,
+        "KR": 65,
+        "NL": 1,
+        "SA": 3,
+        "SG": 37,
+        "TW": 7,
+        "US": 84
+      },
+      "date": "2026-11-30",
+      "page_views": 629,
+      "pages": {
+        "gallery": 616,
+        "gee_access": 3,
+        "home": 10
+      },
+      "retrieved_at": "2026-12-01T15:04:39.208287+08:00",
+      "sample_interval": 1.0901213171577122
     }
   ],
   "hostname": "chutj.github.io",
