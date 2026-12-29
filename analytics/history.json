@@ -1416,6 +1416,27 @@
       },
       "retrieved_at": "2026-12-28T15:24:34.352652+08:00",
       "sample_interval": 1
+    },
+    {
+      "countries": {
+        "CN": 102,
+        "FR": 17,
+        "HK": 46,
+        "JP": 273,
+        "KR": 9,
+        "SG": 31,
+        "TW": 36,
+        "US": 86
+      },
+      "date": "2026-12-28",
+      "page_views": 600,
+      "pages": {
+        "gallery": 582,
+        "gee_access": 4,
+        "home": 8
+      },
+      "retrieved_at": "2026-12-29T15:40:43.687887+08:00",
+      "sample_interval": 1.0204081632653061
     }
   ],
   "hostname": "chutj.github.io",
